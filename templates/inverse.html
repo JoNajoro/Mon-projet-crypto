@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Inverse d'une Matrice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 40px;
+        }
+        input[type="number"] {
+            width: 60px;
+            text-align: center;
+            margin: 4px;
+        }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        td {
+            padding: 5px;
+        }
+        button {
+            padding: 6px 12px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            font-size: 1.2em;
+            margin-top: 20px;
+            color: green;
+        }
+        .not-invertible {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Calcul de l'Inverse d'une Matrice Carrée</h1>
+
+    <!-- Étape 1 : Choisir la taille n -->
+    <form method="POST">
+        <label for="size">Taille de la matrice (n × n) :</label>
+        <input type="number" name="size" min="1" required>
+        <button type="submit" name="validate_size">OK</button>
+    </form>
+
+    <!-- Étape 2 : Affichage des cases après validation -->
+    {% if n %}
+    <form method="POST">
+        <input type="hidden" name="n" value="{{ n }}">
+        
+
+        <!-- Grille classique -->
+        <table>
+            {% for i in range(n) %}
+                <tr>
+                    {% for j in range(n) %}
+                        <td><input type="number" step="any" name="cell-{{ i }}-{{ j }}"></td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </table>
+
+        
+
+        <br>
+        <button type="submit" name="calculate">Calculer l'inverse</button>
+    </form>
+    {% endif %}
+
+
+    <!-- Étape 3 : Résultat -->
+    {% if message %}
+    <div class="result">
+        <p class="{% if result %}invertible{% else %}not-invertible{% endif %}">{{ message }}</p>
+
+        {% if result %}
+            <h3>Inverse de la matrice :</h3>
+            <table border="1" style="margin:auto;">
+                {% for row in result %}
+                    <tr>
+                        {% for value in row %}
+                            <td>{{ "%.3f"|format(value) }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+
+        <!-- Bouton Recommencer -->
+        <form method="GET">
+            <button type="submit">Recommencer</button>
+        </form>
+    </div>
+{% endif %}
+
+
+</body>
+</html>

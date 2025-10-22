@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Calcul du Déterminant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 40px;
+        }
+        input[type="number"] {
+            width: 60px;
+            text-align: center;
+            margin: 4px;
+        }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        td {
+            padding: 5px;
+        }
+        button {
+            padding: 6px 12px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            font-size: 1.2em;
+            margin-top: 20px;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Calcul du Déterminant d'une Matrice Carrée</h1>
+
+    <!-- Étape 1 : Choisir la taille n -->
+    <form method="POST">
+        <label for="size">Taille de la matrice (n × n) :</label>
+        <input type="number" name="size" min="1" required>
+        <button type="submit" name="validate_size">OK</button>
+    </form>
+
+    {% if n %}
+        <!-- Étape 2 : Entrer les valeurs -->
+        <form method="POST">
+            <input type="hidden" name="n" value="{{ n }}">
+            <table>
+                {% for i in range(n) %}
+                    <tr>
+                        {% for j in range(n) %}
+                            <td><input type="number" step="any" name="cell-{{ i }}-{{ j }}" required></td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </table>
+            <button type="submit" name="calculate">Calculer le déterminant</button>
+        </form>
+    {% endif %}
+
+    {% if result is not none %}
+    <div class="result">
+        <p><strong>Déterminant :</strong> {{ result }}</p>
+        <p>{{ conclusion }}</p>
+
+        <!-- Bouton Recommencer -->
+        <form method="GET">
+            <button type="submit">Recommencer</button>
+        </form>
+    </div>
+{% endif %}
+
+</body>
+</html>
